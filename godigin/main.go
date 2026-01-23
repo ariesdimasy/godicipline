@@ -3,9 +3,15 @@ package main
 import (
 	"net/http"
 	"github.com/gin-gonic/gin"
+	
+	"godicipline/config"
 )
 
 func main(){
+
+	config.LoadEnv()
+
+	config.InitPgDB()
 
 	app := gin.Default()
 
@@ -21,6 +27,6 @@ func main(){
 		})
 	})
 
-	app.Run(":8082")
+	app.Run(":", config.GetEnv("APP_PORT", "8082"))
 
 }

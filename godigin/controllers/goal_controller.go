@@ -2,7 +2,7 @@ package controllers
 
 import (
 	"github.com/gin-gonic/gin"
-	"godigin/models/user"
+	"godicipline/models/user"
 )
 
 func GetGoal(ctx *gin.Context) error {

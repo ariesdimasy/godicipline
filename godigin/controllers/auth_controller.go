@@ -1,6 +1,6 @@
 package controllers
 
-import "godigin/models/user"
+import "godicipline/models/user"
 
 func Login(ctx *gin.Context) error {
 

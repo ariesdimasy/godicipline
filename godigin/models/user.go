@@ -2,15 +2,15 @@ package models
 
 import (
 	"time"
-	"godigin/models/goal"
 )
 
 type User struct {
-	ID        uint      `json:"id" gorm:"primaryKey"`
-	Name      string    `json:"name"`
-	Email     string    `json:"email"`
-	Password  string    `json:"password"`
-	CreatedAt time.Time `json:"created_at" gorm:"autoCreateTime"`
-	UpdatedAt time.Time `json:"updated_at" gorm:"autoUpdateTime"`
-	goals 	  []Goal    `json:"goals"`
+	ID         uint      		`json:"id" gorm:"primaryKey"`
+	Name       string    		`json:"name" gorm:"size:100; not null"`
+	Email      string    		`json:"email" gorm:""`
+	Password   string    		`json:"-" gorm:"not null"`
+	VerifiedAt time.Time 		`json:"verified_at,omitempty"`
+	CreatedAt  time.Time 		`json:"created_at" gorm:"autoCreateTime"`
+	UpdatedAt  time.Time 		`json:"updated_at" gorm:"autoUpdateTime"`
+	Goals 	   []*Goal    		`json:"goals"`
 }
