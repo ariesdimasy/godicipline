@@ -5,6 +5,7 @@ import (
 	"github.com/gin-gonic/gin"
 	
 	"godicipline/config"
+	"godicipline/routers"
 )
 
 func main(){
@@ -14,6 +15,8 @@ func main(){
 	config.InitPgDB()
 
 	app := gin.Default()
+	
+	routers.CategoryRouter(app)
 
 	app.GET("/", func (ctx *gin.Context){
 		ctx.JSON(http.StatusOK, gin.H{
@@ -27,6 +30,6 @@ func main(){
 		})
 	})
 
-	app.Run(":", config.GetEnv("APP_PORT", "8082"))
+	app.Run(":"+ config.GetEnv("APP_PORT", "8082"))
 
 }

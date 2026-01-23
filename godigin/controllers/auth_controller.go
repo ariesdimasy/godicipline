@@ -1,15 +1,15 @@
 package controllers
 
-import "godicipline/models/user"
+import "github.com/gin-gonic/gin"
 
-func Login(ctx *gin.Context) error {
-
-}
-
-func Register(ctx *gin.Context) error {
+func Login(ctx *gin.Context) {
 
 }
 
-func UpdateProfile(ctx *gin.Context) error {
+func Register(ctx *gin.Context)  {
+
+}
+
+func UpdateProfile(ctx *gin.Context)  {
 
 }

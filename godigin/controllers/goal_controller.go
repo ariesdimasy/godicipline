@@ -1,17 +1,19 @@
 package controllers
 
 import (
+	"net/http"
 	"github.com/gin-gonic/gin"
-	"godicipline/models/user"
+	"godicipline/models"
 )
 
-func GetGoal(ctx *gin.Context) error {
+func GetGoal(ctx *gin.Context) {
 
 	// get goal by user
-	goals = []models.Goal
+	var goals []models.Goal
 
-	ctx.JSON(http.StatusOK, gin.h{
-		"message":"get all goals success"
-		"data":goals
+	ctx.JSON(http.StatusOK, gin.H{
+		"message":"get all goals success",
+		"data":goals,
 	})
+	return 
 }

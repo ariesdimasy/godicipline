@@ -12,5 +12,6 @@ type User struct {
 	VerifiedAt time.Time 		`json:"verified_at,omitempty"`
 	CreatedAt  time.Time 		`json:"created_at" gorm:"autoCreateTime"`
 	UpdatedAt  time.Time 		`json:"updated_at" gorm:"autoUpdateTime"`
-	Goals 	   []*Goal    		`json:"goals"`
+
+	Goals 	   []Goal    		`json:"goals, omitempty" gorm:"foreignKey:UserID; constraint:"OnDelete:CASCADE"`
 }
