@@ -2,34 +2,35 @@ package main
 
 import (
 	"net/http"
+
 	"github.com/gin-gonic/gin"
-	
-	"godicipline/config"
-	"godicipline/routers"
+
+	"godigin/config"
+	"godigin/routers"
 )
 
-func main(){
+func main() {
 
 	config.LoadEnv()
 
 	config.InitPgDB()
 
 	app := gin.Default()
-	
+
 	routers.CategoryRouter(app)
 
-	app.GET("/", func (ctx *gin.Context){
+	app.GET("/", func(ctx *gin.Context) {
 		ctx.JSON(http.StatusOK, gin.H{
-			"message":"godigin API",
+			"message": "godigin API",
 		})
 	})
 
-	app.GET("/ping", func (ctx *gin.Context){
+	app.GET("/ping", func(ctx *gin.Context) {
 		ctx.JSON(http.StatusOK, gin.H{
-			"message":"pong",
+			"message": "pong",
 		})
 	})
 
-	app.Run(":"+ config.GetEnv("APP_PORT", "8082"))
+	app.Run(":" + config.GetEnv("APP_PORT", "8082"))
 
 }

@@ -1,7 +1,7 @@
 package dto
 
 import (
-	"godicipline/models"
+	"godigin/models"
 	"time"
 )
 
@@ -28,4 +28,16 @@ func ConvertToGoalDTO(goal *models.Goal) *GoalDTO {
 		UpdatedAt:      goal.UpdatedAt,
 		UserID:         goal.UserID,
 	}
+}
+
+func ConvertToGoalsDTO(goals *[]models.Goal) []GoalDTO {
+	if goals == nil {
+		return []GoalDTO{}
+	}
+
+	var goalsDTO []GoalDTO
+	for _, goal := range *goals {
+		goalsDTO = append(goalsDTO, *ConvertToGoalDTO(&goal))
+	}
+	return goalsDTO
 }

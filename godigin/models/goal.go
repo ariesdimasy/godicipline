@@ -18,5 +18,3 @@ type Goal struct {
 	User       *User      `json:"user,omitempty" gorm:"foreignKey:UserID;refences:ID"`
 	Categories []Category `json:"categories,omitempty" gorm:"many2many:goal_categories;"`
 }
-
-// GoalLite - Versi ringan dari Goal tanpa circular reference

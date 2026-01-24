@@ -1,6 +1,6 @@
 package dto
 
-import "godicipline/models"
+import "godigin/models"
 
 type CategoryDTO struct {
 	ID          uint      `json:"id"`
@@ -15,8 +15,8 @@ func ConvertToCategoryDTO(category *models.Category) *CategoryDTO {
 	if category == nil {
 		return nil
 	}
-	goals := make([]GoalDTO, len(category.Goal))
-	for i, goal := range category.Goal {
+	goals := make([]GoalDTO, len(category.Goals))
+	for i, goal := range category.Goals {
 		dto := ConvertToGoalDTO(&goal)
 		if dto != nil {
 			goals[i] = *dto
@@ -30,4 +30,15 @@ func ConvertToCategoryDTO(category *models.Category) *CategoryDTO {
 		CreatedAt:   category.CreatedAt.String(),
 		UpdatedAt:   category.UpdatedAt.String(),
 	}
+}
+
+func ConvertToCategoriesDTO(categories *[]models.Category) []CategoryDTO {
+	if categories == nil {
+		return []CategoryDTO{}
+	}
+	var categoriesDTO []CategoryDTO
+	for _, category := range *categories {
+		categoriesDTO = append(categoriesDTO, *ConvertToCategoryDTO(&category))
+	}
+	return categoriesDTO
 }

@@ -1,9 +1,10 @@
 package controllers
 
 import (
+	"godigin/models"
 	"net/http"
+
 	"github.com/gin-gonic/gin"
-	"godicipline/models"
 )
 
 func GetGoal(ctx *gin.Context) {
@@ -12,8 +13,8 @@ func GetGoal(ctx *gin.Context) {
 	var goals []models.Goal
 
 	ctx.JSON(http.StatusOK, gin.H{
-		"message":"get all goals success",
-		"data":goals,
+		"message": "get all goals success",
+		"data":    goals,
 	})
-	return 
+	return
 }
